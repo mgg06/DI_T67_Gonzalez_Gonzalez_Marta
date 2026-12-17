@@ -1,0 +1,10 @@
+GymFit Manager 1.0.0
+Marta González González
+
+Licencia de uso para la práctica de Desarrollo de Interfaces
+
+Esta versión se puede instalar y usar para la evaluación de la práctica y para probar la aplicación. Las fichas que aparecen al abrirla por primera vez son de demostración
+
+Los datos que se guarden desde la aplicación quedan en el perfil de Windows. La desinstalación conserva las fichas para que se puedan recuperar si se vuelve a instalar el programa
+
+OpenJDK y JavaFX se distribuyen con sus propias licencias. OpenJDK incluye sus avisos en runtime/legal y JavaFX está incluido en el JAR. El lanzador se ha creado con Launch4j

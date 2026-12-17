@@ -8,3 +8,8 @@ GymFit-Club.jar
 
 GymFit-Studio.jar
 iniciar-gymfit.cmd
+
+*.p12
+*.pfx
+*.jks
+*.keystore

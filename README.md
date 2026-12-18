@@ -7,7 +7,7 @@ Marta González González | 2º DAM | Desarrollo de Interfaces
 En esta tarea he preparado GymFit Manager para instalarlo en los ordenadores de recepción. El instalador lleva el programa y su propia copia de Java 21. Está preparado para Windows 10 y 11 de 64 bits
 
 - [GymFit-Manager.jar](distribucion/GymFit-Manager.jar) es el JAR firmado. Para abrirlo por separado hace falta Java 17 o superior de 64 bits en Windows
-- `GymFit-Manager-Setup-x64.exe` es el instalador de Windows. Dejaré el enlace aquí cuando esté publicada la versión 1.0.0
+- [GymFit-Manager-Setup-x64.exe](https://github.com/mgg06/DI_T67_Gonzalez_Gonzalez_Marta/releases/download/v1.0.0/GymFit-Manager-Setup-x64.exe) es el instalador de Windows. Lo he dejado en **Assets**, dentro de la [versión 1.0.0](https://github.com/mgg06/DI_T67_Gonzalez_Gonzalez_Marta/releases/tag/v1.0.0)
 
 Para comprobar que el instalador coincide con el que usé en la prueba, desde PowerShell y en la carpeta donde está descargado se puede ejecutar
 

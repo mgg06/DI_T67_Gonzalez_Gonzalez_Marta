@@ -6,8 +6,14 @@ Marta González González | 2º DAM | Desarrollo de Interfaces
 
 En esta tarea he preparado GymFit Manager para instalarlo en los ordenadores de recepción. El instalador lleva el programa y su propia copia de Java 21. Está preparado para Windows 10 y 11 de 64 bits
 
-- [GymFit-Manager.jar](distribucion/GymFit-Manager.jar) es el JAR firmado. Para abrirlo por separado hace falta Java 17 o superior de 64 bits en Windows
-- [GymFit-Manager-Setup-x64.exe](https://github.com/mgg06/DI_T67_Gonzalez_Gonzalez_Marta/releases/download/v1.0.0/GymFit-Manager-Setup-x64.exe) es el instalador de Windows. Lo he dejado en **Assets**, dentro de la [versión 1.0.0](https://github.com/mgg06/DI_T67_Gonzalez_Gonzalez_Marta/releases/tag/v1.0.0)
+[Descarga](#descarga) | [Instalación](#cómo-instalarlo-y-desinstalarlo) | [Capturas](#prueba-en-windows-10) | [Empaquetado y firma](#jar-ejecutable) | [Paquete para Linux](#cómo-preparar-el-deb-en-linux)
+
+### Descarga
+
+| Archivo | Para qué sirve |
+|---|---|
+| [Instalador de Windows de 64 bits](https://github.com/mgg06/DI_T67_Gonzalez_Gonzalez_Marta/releases/download/v1.0.0/GymFit-Manager-Setup-x64.exe) | Instala GymFit con su propia copia de Java. Está en la [versión 1.0.0](https://github.com/mgg06/DI_T67_Gonzalez_Gonzalez_Marta/releases/tag/v1.0.0) |
+| [JAR firmado](distribucion/GymFit-Manager.jar) | Permite abrir GymFit por separado con Java 17 o superior de 64 bits en Windows |
 
 Para comprobar que el instalador coincide con el que usé en la prueba, desde PowerShell y en la carpeta donde está descargado se puede ejecutar
 
@@ -30,6 +36,75 @@ La huella que obtuve fue `15E2A54F3F6AC08BE35C5EEE05EE818338577515B54E52C745AA57
 He dejado el archivo de socios en `%LOCALAPPDATA%\GymFit Manager\socios.xml` para que se puedan guardar fichas desde una cuenta normal sin escribir en `Program Files`. Al desinstalar, ese XML se conserva y se puede volver a usar si se instala GymFit de nuevo
 
 Si todavía no existe ese XML, GymFit empieza con las cuatro fichas de demostración y crea la carpeta de datos al guardar un alta. Para hacer una copia de las fichas de un ordenador de recepción, el archivo que guardaría es `socios.xml`
+
+### Prueba en Windows 10
+
+El 16 de diciembre probé el instalador en mi equipo con Windows 10 de 64 bits. Elegí **Instalar para mí solamente** y puse la carpeta temporal `GymFit-Prueba` para localizar la copia y quitarla al terminar. En el asistente vi la licencia y la barra de progreso durante la copia. Dejé marcada la casilla para abrir GymFit al terminar y aparecieron las cuatro fichas de demostración en la pantalla de recepción
+
+Las primeras cinco capturas y la confirmación de desinstalación son de la prueba del 16 de diciembre. El 17 repetí la instalación en `GymFit-Prueba-Documentada` para sacar capturas de las opciones, la barra de progreso y los archivos copiados. En la copia instalada también intenté guardar un alta sin nombre y busqué un socio de demostración
+
+#### Capturas del asistente y de la aplicación
+
+| Captura | Qué se ve |
+|---|---|
+| [Acuerdo de licencia](docs/evidencias/tema-11/01-licencia.png) | La licencia que muestra el asistente antes de instalar |
+| [Carpeta de destino](docs/evidencias/tema-11/02-carpeta-de-destino.png) | La ruta temporal elegida para la prueba |
+| [Instalación finalizada](docs/evidencias/tema-11/03-instalacion-finalizada.png) | La confirmación del asistente y la opción de abrir GymFit |
+| [GymFit abierto](docs/evidencias/tema-11/04-gymfit-abierto.png) | La pantalla de recepción de la copia instalada con cuatro fichas de demostración |
+| [Desinstalación finalizada](docs/evidencias/tema-11/05-desinstalacion-finalizada.png) | El aviso de que la desinstalación terminó correctamente |
+| [Modo de instalación](docs/evidencias/tema-11/06-modo-de-instalacion.png) | El asistente permite elegir una instalación para todos o para la cuenta actual |
+| [Destino de la cuenta](docs/evidencias/tema-11/07-destino-de-la-cuenta.png) | En el modo individual se propone la carpeta `Programs` del perfil |
+| [Tarea de acceso directo](docs/evidencias/tema-11/08-acceso-directo-opcional.png) | El acceso directo de escritorio se puede dejar sin marcar |
+| [Resumen antes de instalar](docs/evidencias/tema-11/09-resumen-antes-de-instalar.png) | El resumen confirma la carpeta temporal antes de copiar los archivos |
+| [Progreso de instalación](docs/evidencias/tema-11/10-progreso-de-instalacion.png) | El asistente está extrayendo los módulos de Java en `runtime` |
+| [Validación de un alta](docs/evidencias/tema-11/11-validacion-en-la-copia-instalada.png) | La versión instalada pide el nombre cuando se intenta guardar un alta vacía |
+| [Búsqueda de un socio](docs/evidencias/tema-11/12-busqueda-de-un-socio.png) | La búsqueda de Alberto reduce la tabla de cuatro fichas a una |
+| [Archivos instalados](docs/evidencias/tema-11/13-archivos-instalados.png) | Se copiaron el ejecutable, el JAR, Java, la licencia y el desinstalador |
+| [Confirmación de desinstalación](docs/evidencias/tema-11/14-confirmacion-de-desinstalacion.png) | Windows pregunta antes de retirar GymFit y sus componentes |
+
+<details>
+<summary>Ver la instalación, la apertura y la desinstalación</summary>
+
+**Licencia del instalador**
+
+![Acuerdo de licencia en el asistente de GymFit](docs/evidencias/tema-11/01-licencia.png)
+
+**Instalación en curso**
+
+![Barra de progreso al copiar los archivos de GymFit](docs/evidencias/tema-11/10-progreso-de-instalacion.png)
+
+**GymFit abierto desde el asistente**
+
+![Pantalla de recepción de GymFit con cuatro fichas de demostración](docs/evidencias/tema-11/04-gymfit-abierto.png)
+
+**Desinstalación finalizada**
+
+![Aviso de Windows al terminar de desinstalar GymFit](docs/evidencias/tema-11/05-desinstalacion-finalizada.png)
+
+</details>
+
+#### Comprobaciones de la copia instalada
+
+El ejecutable pasó las **39 comprobaciones** con el Java 21 del instalador. Entre otras cosas, comprobé que un alta se guarda en el XML, que se puede volver a leer y que **Deshacer** recupera los datos. También probé el lanzador con `JAVA_HOME` vacío y con solo las rutas de Windows en `PATH`. Las 39 comprobaciones volvieron a pasar con el Java de `runtime`
+
+Comparé el EXE, el JAR y `javaw.exe` de la instalación con los archivos del paquete y coincidían. Después cerré GymFit y comprobé el aviso del desinstalador. Al terminar, ya no estaban la carpeta de prueba ni el acceso directo de Inicio
+
+<details>
+<summary>Comando para repetir las comprobaciones</summary>
+
+Primero hay que cerrar GymFit. Si se eligió otra carpeta durante la instalación, hay que ajustar `$instalacion`. Las fichas de prueba y el resultado se guardan aparte, en una carpeta temporal
+
+```powershell
+$instalacion = Join-Path $env:LOCALAPPDATA 'Programs\GymFit Manager'
+$prueba = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('GymFit-Verificacion-' + [guid]::NewGuid().ToString('N')))
+$datos = Join-Path $prueba.FullName 'socios.xml'
+$lanzador = Join-Path $instalacion 'GymFit-Manager.exe'
+$resultado = Start-Process -FilePath $lanzador -ArgumentList '--verificar', ('"--data=' + $datos + '"') -Wait -PassThru
+if ($resultado.ExitCode -ne 0) { throw 'Falló la comprobación de GymFit' }
+Get-Content (Join-Path $prueba.FullName 'verificacion.txt') -Encoding UTF8
+```
+
+</details>
 
 ### JAR ejecutable
 
@@ -107,67 +182,6 @@ sudo checkinstall --type=debian --install=no --default \
 | Purgar | `sudo apt-get purge gymfit-manager` | Retira el programa y sus archivos de configuración gestionados por APT |
 
 En Linux, las fichas se guardan en `~/.local/share/GymFit Manager/socios.xml`. Quitar o purgar el paquete con APT conserva ese archivo
-
-### Comprobación de la distribución
-
-El 16 de diciembre probé el instalador en mi equipo con Windows 10 de 64 bits. Elegí **Instalar para mí solamente** y puse la carpeta temporal `GymFit-Prueba` para localizar la copia y quitarla al terminar. En el asistente vi la licencia y la barra de progreso durante la copia. Dejé marcada la casilla para abrir GymFit al terminar y aparecieron las cuatro fichas de demostración en la pantalla de recepción
-
-El ejecutable pasó las 39 comprobaciones con el Java 21 del instalador. Entre otras cosas, comprobé que un alta se guarda en el XML, que se puede volver a leer y que **Deshacer** recupera los datos. Para repetir las comprobaciones, primero hay que cerrar GymFit y ajustar `$instalacion` si se eligió otra carpeta. Las fichas y el resultado de la prueba se guardan aparte, en una carpeta temporal
-
-```powershell
-$instalacion = Join-Path $env:LOCALAPPDATA 'Programs\GymFit Manager'
-$prueba = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('GymFit-Verificacion-' + [guid]::NewGuid().ToString('N')))
-$datos = Join-Path $prueba.FullName 'socios.xml'
-$lanzador = Join-Path $instalacion 'GymFit-Manager.exe'
-$resultado = Start-Process -FilePath $lanzador -ArgumentList '--verificar', ('"--data=' + $datos + '"') -Wait -PassThru
-if ($resultado.ExitCode -ne 0) { throw 'Falló la comprobación de GymFit' }
-Get-Content (Join-Path $prueba.FullName 'verificacion.txt') -Encoding UTF8
-```
-
-Comparé el EXE, el JAR y `javaw.exe` de la instalación con los archivos del paquete y coincidían. Después cerré GymFit y comprobé el aviso del desinstalador. Al terminar, ya no estaban la carpeta de prueba ni el acceso directo de Inicio
-
-También probé el lanzador con `JAVA_HOME` vacío y con solo las rutas de Windows en `PATH`. Volvieron a pasar las 39 comprobaciones. Así comprobé que el lanzador encuentra el Java de `runtime` aunque no haya otro configurado en la terminal
-
-Las primeras cinco capturas y la confirmación de desinstalación son de la prueba del 16 de diciembre. El 17 repetí la instalación en `GymFit-Prueba-Documentada` para sacar capturas de las opciones, la barra de progreso y los archivos copiados. En la copia instalada también intenté guardar un alta sin nombre y busqué un socio de demostración
-
-| Captura | Qué se ve |
-|---|---|
-| [Acuerdo de licencia](docs/evidencias/tema-11/01-licencia.png) | La licencia que muestra el asistente antes de instalar |
-| [Carpeta de destino](docs/evidencias/tema-11/02-carpeta-de-destino.png) | La ruta temporal elegida para la prueba |
-| [Instalación finalizada](docs/evidencias/tema-11/03-instalacion-finalizada.png) | La confirmación del asistente y la opción de abrir GymFit |
-| [GymFit abierto](docs/evidencias/tema-11/04-gymfit-abierto.png) | La pantalla de recepción de la copia instalada con cuatro fichas de demostración |
-| [Desinstalación finalizada](docs/evidencias/tema-11/05-desinstalacion-finalizada.png) | El aviso de que la desinstalación terminó correctamente |
-
-### Detalle del asistente y comprobaciones adicionales
-
-| Captura | Qué comprueba |
-|---|---|
-| [Modo de instalación](docs/evidencias/tema-11/06-modo-de-instalacion.png) | El asistente permite elegir una instalación para todos o para la cuenta actual |
-| [Destino de la cuenta](docs/evidencias/tema-11/07-destino-de-la-cuenta.png) | En el modo individual se propone la carpeta `Programs` del perfil |
-| [Tarea de acceso directo](docs/evidencias/tema-11/08-acceso-directo-opcional.png) | El acceso directo de escritorio se puede dejar sin marcar |
-| [Resumen antes de instalar](docs/evidencias/tema-11/09-resumen-antes-de-instalar.png) | El resumen confirma la carpeta temporal antes de copiar los archivos |
-| [Progreso de instalación](docs/evidencias/tema-11/10-progreso-de-instalacion.png) | El asistente está extrayendo los módulos de Java en `runtime` |
-| [Validación de un alta](docs/evidencias/tema-11/11-validacion-en-la-copia-instalada.png) | La versión instalada pide el nombre cuando se intenta guardar un alta vacía |
-| [Búsqueda de un socio](docs/evidencias/tema-11/12-busqueda-de-un-socio.png) | La búsqueda de Alberto reduce la tabla de cuatro fichas a una |
-| [Archivos instalados](docs/evidencias/tema-11/13-archivos-instalados.png) | Se copiaron el ejecutable, el JAR, Java, la licencia y el desinstalador |
-| [Confirmación de desinstalación](docs/evidencias/tema-11/14-confirmacion-de-desinstalacion.png) | Windows pregunta antes de retirar GymFit y sus componentes |
-
-<details>
-<summary>Ver la instalación, la aplicación abierta y la desinstalación</summary>
-
-**Instalación en curso**
-
-![Barra de progreso al copiar los archivos de GymFit](docs/evidencias/tema-11/10-progreso-de-instalacion.png)
-
-**GymFit abierto desde el asistente**
-
-![Pantalla de recepción de GymFit con cuatro fichas de demostración](docs/evidencias/tema-11/04-gymfit-abierto.png)
-
-**Confirmación de la desinstalación**
-
-![Ventana de confirmación antes de quitar GymFit de Windows](docs/evidencias/tema-11/14-confirmacion-de-desinstalacion.png)
-
-</details>
 
 ## Rediseño de la aplicación (Temas 6 y 7)
 

@@ -1,14 +1,18 @@
 # GymFit Manager
 
-Marta González González | 2º DAM | Desarrollo de Interfaces
+**Marta González González** | 2º DAM | Desarrollo de Interfaces
+
+[Descarga](#descarga) | [Instalación](#cómo-instalarlo-y-desinstalarlo) | [Capturas](#prueba-en-windows-10) | [Empaquetado y firma](#jar-ejecutable) | [Paquete para Linux](#cómo-preparar-el-deb-en-linux) | [Rediseño](#rediseño-de-la-aplicación-temas-6-y-7)
+
+---
 
 ## Distribución de GymFit Manager (Tema 11)
 
-En esta tarea he preparado GymFit Manager para instalarlo en los ordenadores de recepción. El instalador lleva el programa y su propia copia de Java 21. Está preparado para Windows 10 y 11 de 64 bits
-
-[Descarga](#descarga) | [Instalación](#cómo-instalarlo-y-desinstalarlo) | [Capturas](#prueba-en-windows-10) | [Empaquetado y firma](#jar-ejecutable) | [Paquete para Linux](#cómo-preparar-el-deb-en-linux)
+En esta tarea he preparado GymFit Manager para instalarlo en los ordenadores de recepción
 
 ### Descarga
+
+> El instalador está preparado para **Windows 10 y 11 de 64 bits** e incluye **Java 21**
 
 | Archivo | Para qué sirve |
 |---|---|
@@ -45,6 +49,13 @@ Las primeras cinco capturas y la confirmación de desinstalación son de la prue
 
 #### Capturas del asistente y de la aplicación
 
+| Licencia | Instalación completada |
+|---|---|
+| ![Acuerdo de licencia en el asistente de GymFit](docs/evidencias/tema-11/01-acuerdo-de-licencia.png) | ![Pantalla final del asistente con la opción de abrir GymFit](docs/evidencias/tema-11/03-instalacion-finalizada.png) |
+
+<details>
+<summary>Ver las 14 capturas de la prueba</summary>
+
 | Captura | Qué se ve |
 |---|---|
 | [Acuerdo de licencia](docs/evidencias/tema-11/01-acuerdo-de-licencia.png) | La licencia que muestra el asistente antes de instalar |
@@ -62,12 +73,10 @@ Las primeras cinco capturas y la confirmación de desinstalación son de la prue
 | [Archivos instalados](docs/evidencias/tema-11/13-archivos-instalados.png) | Se copiaron el ejecutable, el JAR, Java, la licencia y el desinstalador |
 | [Confirmación de desinstalación](docs/evidencias/tema-11/14-confirmacion-de-desinstalacion.png) | Windows pregunta antes de retirar GymFit y sus componentes |
 
+</details>
+
 <details>
-<summary>Ver la instalación, la apertura y la desinstalación</summary>
-
-**Licencia del instalador**
-
-![Acuerdo de licencia en el asistente de GymFit](docs/evidencias/tema-11/01-acuerdo-de-licencia.png)
+<summary>Ver el progreso, la aplicación abierta y la desinstalación</summary>
 
 **Instalación en curso**
 
@@ -183,13 +192,15 @@ sudo checkinstall --type=debian --install=no --default \
 
 En Linux, las fichas se guardan en `~/.local/share/GymFit Manager/socios.xml`. Quitar o purgar el paquete con APT conserva ese archivo
 
+---
+
 ## Rediseño de la aplicación (Temas 6 y 7)
 
 Para esta práctica he rediseñado la pantalla de altas de GymFit Manager, una aplicación de escritorio para la recepción de un gimnasio. La pantalla original tenía menús poco claros, campos que obligaban a recordar códigos y un botón de borrado que destacaba más que el de guardar
 
 He mantenido el formulario y el listado de socios en una misma ventana. La idea es poder completar un alta, revisar sus datos y comprobar que se ha guardado sin tener que ir cambiando de pantalla
 
-## Cambios de la pantalla
+### Cambios de la pantalla
 
 - Los datos tienen etiquetas completas y ejemplos. La fecha se puede escribir o elegir en un calendario y la provincia se selecciona por su nombre
 - Las cuotas permiten una sola elección. Las clases tienen casillas para poder marcar varias
@@ -201,7 +212,7 @@ Antes de guardar, hago que el formulario compruebe los campos obligatorios, las 
 
 Organicé los menús en Archivo, Editar, Socios y Ayuda. Dejé Ctrl+N para una nueva alta, Ctrl+S para guardar, Ctrl+F para buscar, Ctrl+Z para deshacer y F1 para abrir la ayuda
 
-## Cómo ejecutar el proyecto
+### Cómo ejecutar el proyecto
 
 Necesitas un JDK 17 o superior. El proyecto utiliza Maven y JavaFX 21.0.2
 
@@ -215,7 +226,7 @@ Si tienes Maven instalado, también puedes ejecutarlo desde la carpeta del proye
 mvn javafx:run
 ```
 
-## Archivos principales
+### Archivos principales
 
 | Archivo | Contenido |
 |---|---|
@@ -231,7 +242,7 @@ El FXML y el CSS están en `src/main/resources/es/marta/gymfit`. Las clases Java
 
 Al ejecutar el proyecto desde el código, los socios se guardan en `datos/socios.xml`. Las cuatro fichas iniciales y las cinco clases disponibles son datos de demostración
 
-## Pruebas realizadas
+### Pruebas realizadas
 
 He pasado las 39 comprobaciones con JavaFX 21.0.2 y JDK 21. También las pasé con JavaFX 26 y abrí el proyecto desde IntelliJ. Entre las pruebas están el alta de Laura Gómez Ruiz, las validaciones del formulario, la búsqueda, la edición y las confirmaciones. También comprobé que con **Deshacer** se recuperan los datos guardados
 
@@ -248,3 +259,5 @@ En el [informe de los temas 6 y 7](docs/DI_T67_Gonzalez_Gonzalez_Marta.pdf) expl
 ## Uso de IA
 
 He usado la ia para que me explique el paso a paso de lo que tengo que hacer, y resolver dudas conceptuales
+
+También he usado la IA para ordenar el README y darle formato

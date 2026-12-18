@@ -124,7 +124,7 @@ El EXE, el JAR y `javaw.exe` de la instalación coincidían con los archivos del
 
 También se ejecutó el lanzador extraído del instalador en una sesión de prueba con `JAVA_HOME` vacío y con solo las rutas de Windows en `PATH`. Las 39 comprobaciones volvieron a pasar. Así queda probado que el lanzador encuentra el Java que viene en `runtime` aunque la terminal no tenga configurado un Java externo.
 
-Las imágenes de la tabla son capturas de esa prueba. Se recortó la franja inferior para quitar la barra de tareas.
+Las primeras cinco capturas y la confirmación de desinstalación corresponden a la prueba del 16 de diciembre. El 17 de diciembre repetí el recorrido con el mismo instalador, en la carpeta temporal `GymFit-Prueba-Documentada`, para recoger la barra de progreso, las opciones del asistente y los archivos copiados. En esa segunda instalación también abrí el EXE instalado, probé un alta sin nombre y busqué un socio de demostración.
 
 | Captura | Qué se ve |
 |---|---|
@@ -133,6 +133,20 @@ Las imágenes de la tabla son capturas de esa prueba. Se recortó la franja infe
 | [Instalación finalizada](docs/evidencias/tema-11/03-instalacion-finalizada.png) | La confirmación del asistente y la opción de abrir GymFit |
 | [GymFit abierto](docs/evidencias/tema-11/04-gymfit-abierto.png) | La pantalla de recepción de la copia instalada con cuatro fichas de demostración |
 | [Desinstalación finalizada](docs/evidencias/tema-11/05-desinstalacion-finalizada.png) | El aviso de que la desinstalación terminó correctamente |
+
+### Detalle del asistente y comprobaciones adicionales
+
+| Captura | Qué comprueba |
+|---|---|
+| [Modo de instalación](docs/evidencias/tema-11/06-modo-de-instalacion.png) | El asistente permite elegir una instalación para todos o para la cuenta actual |
+| [Destino de la cuenta](docs/evidencias/tema-11/07-destino-de-la-cuenta.png) | En el modo individual se propone la carpeta `Programs` del perfil |
+| [Tarea de acceso directo](docs/evidencias/tema-11/08-acceso-directo-opcional.png) | El acceso directo de escritorio se puede dejar sin marcar |
+| [Resumen antes de instalar](docs/evidencias/tema-11/09-resumen-antes-de-instalar.png) | El resumen confirma la carpeta temporal antes de copiar los archivos |
+| [Progreso de instalación](docs/evidencias/tema-11/10-progreso-de-instalacion.png) | El asistente está extrayendo los módulos de Java en `runtime` |
+| [Archivos instalados](docs/evidencias/tema-11/13-archivos-instalados.png) | Se copiaron el ejecutable, el JAR, Java, la licencia y el desinstalador |
+| [Validación de un alta](docs/evidencias/tema-11/11-validacion-en-la-copia-instalada.png) | La versión instalada pide el nombre cuando se intenta guardar un alta vacía |
+| [Búsqueda de un socio](docs/evidencias/tema-11/12-busqueda-de-un-socio.png) | La búsqueda de Alberto reduce la tabla de cuatro fichas a una |
+| [Confirmación de desinstalación](docs/evidencias/tema-11/14-confirmacion-de-desinstalacion.png) | Windows pregunta antes de retirar GymFit y sus componentes |
 
 ## Rediseño de la aplicación · Temas 6 y 7
 

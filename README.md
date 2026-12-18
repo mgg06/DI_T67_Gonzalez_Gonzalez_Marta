@@ -47,7 +47,7 @@ Las primeras cinco capturas y la confirmación de desinstalación son de la prue
 
 | Captura | Qué se ve |
 |---|---|
-| [Acuerdo de licencia](docs/evidencias/tema-11/01-licencia.png) | La licencia que muestra el asistente antes de instalar |
+| [Acuerdo de licencia](docs/evidencias/tema-11/01-acuerdo-de-licencia.png) | La licencia que muestra el asistente antes de instalar |
 | [Carpeta de destino](docs/evidencias/tema-11/02-carpeta-de-destino.png) | La ruta temporal elegida para la prueba |
 | [Instalación finalizada](docs/evidencias/tema-11/03-instalacion-finalizada.png) | La confirmación del asistente y la opción de abrir GymFit |
 | [GymFit abierto](docs/evidencias/tema-11/04-gymfit-abierto.png) | La pantalla de recepción de la copia instalada con cuatro fichas de demostración |
@@ -67,7 +67,7 @@ Las primeras cinco capturas y la confirmación de desinstalación son de la prue
 
 **Licencia del instalador**
 
-![Acuerdo de licencia en el asistente de GymFit](docs/evidencias/tema-11/01-licencia.png)
+![Acuerdo de licencia en el asistente de GymFit](docs/evidencias/tema-11/01-acuerdo-de-licencia.png)
 
 **Instalación en curso**
 

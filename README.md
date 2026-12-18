@@ -4,47 +4,47 @@ Marta González González | 2º DAM | Desarrollo de Interfaces
 
 ## Distribución de GymFit Manager · Tema 11
 
-Para instalar GymFit en otro ordenador de recepción basta con el archivo de Inno Setup. Trae el programa y su copia de Java 21. La versión distribuida está preparada para Windows 10 y 11 de 64 bits.
+En esta tarea he preparado GymFit Manager para instalarlo en los ordenadores de recepción. El instalador lleva el programa y su propia copia de Java 21. Está preparado para Windows 10 y 11 de 64 bits
 
-- [GymFit-Manager.jar](distribucion/GymFit-Manager.jar) es el JAR firmado. Para abrirlo por separado necesitas Java 17 o superior de 64 bits en Windows.
-- `GymFit-Manager-Setup-x64.exe` es el instalador. Su enlace de descarga está pendiente de publicación.
+- [GymFit-Manager.jar](distribucion/GymFit-Manager.jar) es el JAR firmado. Para abrirlo por separado hace falta Java 17 o superior de 64 bits en Windows
+- `GymFit-Manager-Setup-x64.exe` es el instalador de Windows. Dejaré el enlace aquí cuando esté publicada la versión 1.0.0
 
-Desde PowerShell, ejecuta este comando en la carpeta de descarga para comprobar que el instalador coincide con el de la prueba.
+Para comprobar que el instalador coincide con el que usé en la prueba, desde PowerShell y en la carpeta donde está descargado se puede ejecutar
 
 ```powershell
 Get-FileHash .\GymFit-Manager-Setup-x64.exe -Algorithm SHA256
 ```
 
-La columna `Hash` debe mostrar `15E2A54F3F6AC08BE35C5EEE05EE818338577515B54E52C745AA57AD87922B06`.
+La huella que obtuve fue `15E2A54F3F6AC08BE35C5EEE05EE818338577515B54E52C745AA57AD87922B06`
 
 ### Cómo instalarlo y desinstalarlo
 
-1. Abre el instalador. Elige **Instalar para mí solamente** si solo vas a usar GymFit desde tu cuenta. Instalarlo para todos los usuarios pide permisos de administrador.
-2. Acepta la licencia y revisa la carpeta de destino. La instalación para todos los usuarios propone `C:\Program Files\GymFit Manager`. Si prefieres otra ruta, pulsa **Examinar**.
-3. Decide si quieres un acceso directo en el escritorio y pulsa **Instalar**. El asistente muestra el progreso mientras copia los archivos.
-4. Deja marcada la casilla **Abrir GymFit Manager** al terminar. También puedes abrirlo desde **Inicio**. En el primer arranque salen cuatro fichas de demostración.
-5. Para quitar el programa, ciérralo, busca **GymFit Manager** en **Configuración > Aplicaciones** y confirma la desinstalación.
+1. Abrir el instalador y elegir **Instalar para mí solamente** para usarlo desde una sola cuenta. Para instalarlo para todos los usuarios hacen falta permisos de administrador
+2. Aceptar la licencia y revisar el destino. Para todos los usuarios aparece `C:\Program Files\GymFit Manager` por defecto. Con **Examinar** se puede elegir otra carpeta
+3. Decidir si hace falta un acceso directo en el escritorio y pulsar **Instalar**. Durante la copia se ve la barra de progreso
+4. Dejar marcada la casilla **Abrir GymFit Manager** para comprobar que arranca. También se puede abrir desde **Inicio**. La primera vez aparecen cuatro fichas de demostración
+5. Para desinstalarlo, cerrar GymFit y buscar **GymFit Manager** en **Configuración > Aplicaciones**. Desde ahí se puede iniciar y confirmar la desinstalación
 
-Las fichas quedan en `%LOCALAPPDATA%\GymFit Manager\socios.xml`. De este modo, el programa puede guardar un alta sin escribir en `Program Files`. El desinstalador conserva el XML para poder recuperar las fichas si se vuelve a instalar GymFit.
+He dejado el archivo de socios en `%LOCALAPPDATA%\GymFit Manager\socios.xml` para que se puedan guardar fichas desde una cuenta normal sin escribir en `Program Files`. Al desinstalar, ese XML se conserva y se puede volver a usar si se instala GymFit de nuevo
 
-Si abres el programa por primera vez y todavía no existe ese XML, la tabla carga las cuatro fichas de demostración. Al guardar un alta, GymFit crea la carpeta de datos si hace falta. Por eso, para conservar los socios de un puesto de recepción, el fichero que interesa respaldar es `socios.xml`.
+Si todavía no existe ese XML, GymFit empieza con las cuatro fichas de demostración y crea la carpeta de datos al guardar un alta. Para hacer una copia de las fichas de un ordenador de recepción, el archivo que guardaría es `socios.xml`
 
 ### JAR ejecutable
 
-En la práctica anterior, la pantalla de altas estaba en `principal.fxml` y el estilo, en `club.css`. Los dos archivos van dentro del JAR junto a las clases y a JavaFX 21.0.2 para Windows. El método `main` de `Launcher` abre `GymFitApp`. En el manifiesto se ve la ruta completa, `Main-Class: es.marta.gymfit.Launcher`.
+He incluido en el JAR el `principal.fxml` de la pantalla de altas, el estilo de `club.css`, las clases del proyecto y JavaFX 21.0.2 para Windows. El `main` está en `Launcher` y desde ahí se abre `GymFitApp`. En el manifiesto aparece como `Main-Class: es.marta.gymfit.Launcher`
 
-El JAR de esta entrega se preparó con `javac` y `jar`. Si estás trabajando con el proyecto abierto, también está configurado Maven Shade en `pom.xml` para volver a empaquetarlo. Deja que Maven descargue las dependencias la primera vez.
+Para el JAR que entrego usé `javac` y `jar`. También he dejado Maven Shade en el `pom.xml` para volver a empaquetar el proyecto desde el código. En el primer intento, Maven necesita descargar las dependencias
 
 ```powershell
 mvn clean package
 java -jar target/GymFit-Manager.jar
 ```
 
-En IntelliJ puedes abrir `pom.xml` como proyecto Maven y ejecutar `package` desde el panel de Maven. Para abrir directamente el JAR firmado que se entrega, usa `java -jar distribucion/GymFit-Manager.jar`.
+En IntelliJ se puede abrir `pom.xml` como proyecto Maven y lanzar `package` desde el panel de Maven. Para arrancar la copia firmada que he dejado en el repositorio, el comando es `java -jar distribucion/GymFit-Manager.jar`
 
 ### Firma del JAR
 
-Al firmar hay que indicarle a `jarsigner` qué almacén de claves abrir y qué entrada usar. En los comandos de abajo, el **keystore** es el archivo PKCS12 que guarda la clave privada y el certificado, y `gymfit` es el **alias** de esa entrada. El archivo queda fuera del repositorio. La terminal pide la contraseña al ejecutar los comandos.
+Para firmar el JAR usé `jarsigner` con un almacén PKCS12. El **keystore** es el archivo en el que guardé la clave privada y el certificado. El **alias** `gymfit` es el nombre de la entrada que escogí para la firma. He dejado el almacén fuera del repositorio y la contraseña se introduce cuando la pide la terminal
 
 ```powershell
 New-Item -ItemType Directory -Force target/windows
@@ -53,27 +53,27 @@ jarsigner -keystore ../gymfit.p12 -storetype PKCS12 -sigalg SHA256withDSA -diges
 jarsigner -verify -verbose -certs target/windows/GymFit-Manager.jar
 ```
 
-Los dos archivos de la firma están en `META-INF`. En `GYMFIT.SF` están las huellas del manifiesto, que a su vez contiene las huellas de los archivos firmados. `GYMFIT.DSA` guarda la firma del `.SF` y el certificado con la clave pública. Lleva la extensión `.DSA` por el tipo de clave.
+Al mirar dentro del JAR, encontré los dos archivos de la firma en `META-INF`. `GYMFIT.SF` guarda las huellas del manifiesto y el manifiesto guarda las huellas de los archivos firmados. `GYMFIT.DSA` lleva la firma del `.SF` y el certificado con la clave pública. La extensión `.DSA` viene del tipo de clave que usé
 
-Al revisar el JAR que va en la entrega, `jarsigner -verify -certs distribucion/GymFit-Manager.jar` devolvió `jar verified.` junto al aviso de certificado autofirmado. Esta comprobación se hace sobre el JAR. El certificado del ejercicio permite comprobar la firma del contenido y no está emitido por una autoridad de certificación de confianza.
+Comprobé el JAR de la entrega con `jarsigner -verify -certs distribucion/GymFit-Manager.jar`. El resultado fue `jar verified.` y salió un aviso porque el certificado es autofirmado. Con esta comprobación he verificado la firma del JAR
 
 ### Launch4j e Inno Setup
 
-Abre [`launch4j.xml`](distribucion/launch4j.xml) en Launch4j 3.50 para generar `target/windows/GymFit-Manager.exe`. En **Header** está elegido **GUI** para que arranque sin consola, y el icono es `gymfit.ico`. El lanzador busca el JAR que tiene al lado. Para Java, prueba primero la carpeta `runtime` y exige al menos la versión 17 de 64 bits.
+Para generar `target/windows/GymFit-Manager.exe` usé Launch4j 3.50. He dejado la configuración en [`launch4j.xml`](distribucion/launch4j.xml). En **Header** marqué **GUI** para que no se abra una consola y puse `gymfit.ico` como icono. El lanzador busca el JAR en su misma carpeta y necesita Java 17 o superior de 64 bits. Primero busca ese Java en `runtime`
 
-La copia de Java que se incluye es Microsoft Build of OpenJDK 21.0.12.1. Con ese JDK activo en PowerShell, `jlink` prepara la carpeta `runtime` antes de compilar el instalador. [Notas de OpenJDK](https://learn.microsoft.com/es-es/java/openjdk/release-notes)
+La versión de Java que he incluido es Microsoft Build of OpenJDK 21.0.12.1. Antes de compilar el instalador, preparé la carpeta `runtime` con `jlink` desde PowerShell con ese JDK. [Notas de OpenJDK](https://learn.microsoft.com/es-es/java/openjdk/release-notes)
 
 ```powershell
 jlink --add-modules java.desktop,java.logging,java.scripting,java.xml,jdk.crypto.ec,jdk.jfr,jdk.unsupported,jdk.unsupported.desktop --strip-debug --no-header-files --no-man-pages --compress zip-6 --output target/windows/runtime
 ```
 
-Cuando estén juntos el EXE, el JAR firmado y `runtime` en `target/windows`, abre [`GymFit-Manager.iss`](distribucion/GymFit-Manager.iss) en Inno Setup 6.7.4. **Build > Compile** genera `target/instalador/GymFit-Manager-Setup-x64.exe`. El asistente está en español y lee [`licencia.txt`](distribucion/licencia.txt).
+Cuando tuve juntos el EXE, el JAR firmado y `runtime` en `target/windows`, abrí [`GymFit-Manager.iss`](distribucion/GymFit-Manager.iss) en Inno Setup 6.7.4. Con **Build > Compile** salió `target/instalador/GymFit-Manager-Setup-x64.exe`. Dejé el asistente en español y le indiqué que leyera [`licencia.txt`](distribucion/licencia.txt)
 
-En la carpeta que elijas en el asistente deben aparecer `GymFit-Manager.exe`, `GymFit-Manager.jar`, `licencia.txt` y la carpeta `runtime`. Mantén juntos el lanzador, el JAR y Java en esa carpeta. Si quieres abrir el programa desde otro sitio, usa el acceso directo de Inicio o el del escritorio.
+En la carpeta de instalación quedan `GymFit-Manager.exe`, `GymFit-Manager.jar`, `licencia.txt` y `runtime`. El EXE necesita el JAR y Java en esa carpeta. Para abrirlo desde otro sitio está el acceso directo de Inicio y, si se marcó en el asistente, el del escritorio
 
 ### Cómo preparar el DEB en Linux
 
-Para hacer un DEB en Debian 12 de 64 bits, vuelve a compilar el proyecto allí. Así Maven incorpora las librerías de JavaFX para Linux. El JAR de la entrega lleva las de Windows. Si quieres firmar el JAR para Linux, se aplica el mismo procedimiento de firma.
+He dejado los pasos para preparar el DEB en Debian 12 de 64 bits. Primero hay que compilar el proyecto desde Linux para que Maven añada las librerías de JavaFX de ese sistema. El JAR que entrego lleva las de Windows. Si se firma el JAR de Linux, se pueden seguir los mismos pasos de firma
 
 ```bash
 sudo apt-get update
@@ -81,7 +81,7 @@ sudo apt-get install openjdk-17-jdk maven checkinstall libgtk-3-0
 mvn clean package
 ```
 
-El paquete instala el JAR en `/usr/share/gymfit-manager` y el lanzador en `/usr/bin`. Guarda primero el lanzador en `target`, junto al JAR compilado. Ejecuta `checkinstall` desde la raíz del proyecto para incluir los dos archivos y declarar Java y GTK como dependencias.
+El JAR quedaría en `/usr/share/gymfit-manager` y el lanzador en `/usr/bin`. Primero se guarda el lanzador en `target` junto al JAR compilado. El comando de `checkinstall` parte de la raíz del proyecto e incluye esos dos archivos, con Java y GTK como dependencias
 
 ```bash
 cat > target/gymfit-manager <<'EOF'
@@ -102,13 +102,13 @@ sudo checkinstall --type=debian --install=no --default \
 | Limpiar | `sudo apt-get clean` | Borra la caché de paquetes descargados por APT. Los programas instalados siguen disponibles |
 | Purgar | `sudo apt-get purge gymfit-manager` | Retira el programa y sus archivos de configuración gestionados por APT |
 
-En Linux, las fichas quedan en `~/.local/share/GymFit Manager/socios.xml`. Quitar o purgar el paquete con APT conserva ese archivo del usuario.
+En Linux, las fichas se guardan en `~/.local/share/GymFit Manager/socios.xml`. Quitar o purgar el paquete con APT conserva ese archivo
 
 ### Comprobación de la distribución
 
-La prueba se hizo el 16 de diciembre, en Windows 10 de 64 bits. En el asistente se escogió **Instalar para mí solamente**. Se cambió el destino a la carpeta temporal `GymFit-Prueba` para localizar y quitar la copia al terminar. La licencia se leyó desde el asistente y la barra avanzó mientras se copiaban los archivos. Con la casilla de abrir GymFit marcada, se llegó a la pantalla de recepción y aparecieron las cuatro fichas de demostración.
+El 16 de diciembre probé el instalador en Windows 10 de 64 bits. Elegí **Instalar para mí solamente** y puse la carpeta temporal `GymFit-Prueba` para localizar la copia y quitarla al terminar. En el asistente vi la licencia y la barra de progreso durante la copia. Dejé marcada la casilla para abrir GymFit al terminar y aparecieron las cuatro fichas de demostración en la pantalla de recepción
 
-El ejecutable pasó las 39 comprobaciones con su copia de Java 21. Por ejemplo, se guardó un alta, se leyó desde el XML y se comprobó que Deshacer recupera los datos. Para repetirlas, cierra GymFit y cambia `$instalacion` si usaste otra ruta. El comando guarda las fichas de prueba y el resultado en una carpeta temporal aparte.
+El ejecutable pasó las 39 comprobaciones con el Java 21 del instalador. Entre otras cosas, comprobé que un alta se guarda en el XML, que se puede volver a leer y que **Deshacer** recupera los datos. Para repetir las comprobaciones, primero hay que cerrar GymFit y ajustar `$instalacion` si se eligió otra carpeta. Las fichas y el resultado de la prueba se guardan aparte, en una carpeta temporal
 
 ```powershell
 $instalacion = Join-Path $env:LOCALAPPDATA 'Programs\GymFit Manager'
@@ -120,11 +120,11 @@ if ($resultado.ExitCode -ne 0) { throw 'Falló la comprobación de GymFit' }
 Get-Content (Join-Path $prueba.FullName 'verificacion.txt') -Encoding UTF8
 ```
 
-El EXE, el JAR y `javaw.exe` de la instalación coincidían con los archivos del paquete. Después de cerrar GymFit, el desinstalador confirmó que se había eliminado el programa. También desaparecieron la carpeta de prueba y el acceso directo de Inicio.
+Comparé el EXE, el JAR y `javaw.exe` de la instalación con los archivos del paquete y coincidían. Después cerré GymFit y comprobé el aviso del desinstalador. Al terminar, ya no estaban la carpeta de prueba ni el acceso directo de Inicio
 
-También se ejecutó el lanzador extraído del instalador en una sesión de prueba con `JAVA_HOME` vacío y con solo las rutas de Windows en `PATH`. Las 39 comprobaciones volvieron a pasar. Así queda probado que el lanzador encuentra el Java que viene en `runtime` aunque la terminal no tenga configurado un Java externo.
+También probé el lanzador con `JAVA_HOME` vacío y con solo las rutas de Windows en `PATH`. Volvieron a pasar las 39 comprobaciones. Así comprobé que el lanzador encuentra el Java de `runtime` aunque no haya otro configurado en la terminal
 
-Las primeras cinco capturas y la confirmación de desinstalación corresponden a la prueba del 16 de diciembre. El 17 de diciembre repetí el recorrido con el mismo instalador, en la carpeta temporal `GymFit-Prueba-Documentada`, para recoger la barra de progreso, las opciones del asistente y los archivos copiados. En esa segunda instalación también abrí el EXE instalado, probé un alta sin nombre y busqué un socio de demostración.
+Las primeras cinco capturas y la confirmación de desinstalación son de la prueba del 16 de diciembre. El 17 repetí la instalación en `GymFit-Prueba-Documentada` para sacar capturas de las opciones, la barra de progreso y los archivos copiados. En la copia instalada también intenté guardar un alta sin nombre y busqué un socio de demostración
 
 | Captura | Qué se ve |
 |---|---|
@@ -162,9 +162,9 @@ He mantenido el formulario y el listado de socios en una misma ventana. La idea 
 - La tabla permite buscar, editar, dar de baja, reactivar y eliminar una ficha. El menú contextual tiene cinco acciones, sin submenús
 - Deshacer recupera el último cambio guardado de la sesión, también en el archivo de datos
 
-Antes de guardar se comprueban los campos obligatorios, las fechas, los duplicados y el IBAN si se ha escrito. Cuando hay un error, el aviso explica qué revisar y conserva el resto de las entradas
+Antes de guardar, hago que el formulario compruebe los campos obligatorios, las fechas, los duplicados y el IBAN si se ha escrito. Cuando hay un error, el aviso explica qué revisar y el resto de los datos se conserva
 
-Los menús están organizados en Archivo, Editar, Socios y Ayuda. Se pueden usar Ctrl+N para una nueva alta, Ctrl+S para guardar, Ctrl+F para buscar, Ctrl+Z para deshacer y F1 para consultar la ayuda
+Organicé los menús en Archivo, Editar, Socios y Ayuda. Dejé Ctrl+N para una nueva alta, Ctrl+S para guardar, Ctrl+F para buscar, Ctrl+Z para deshacer y F1 para abrir la ayuda
 
 ## Cómo ejecutar el proyecto
 
@@ -198,18 +198,18 @@ Al ejecutar el proyecto desde el código, los socios se guardan en `datos/socios
 
 ## Pruebas realizadas
 
-Se han superado 39 comprobaciones técnicas con JavaFX 21.0.2 y JDK 21, y con JavaFX 26. Entre ellas están el alta de Laura Gómez Ruiz, las validaciones, la búsqueda, la edición, las confirmaciones y la recuperación de datos con Deshacer. La aplicación se ha abierto también desde IntelliJ
+He pasado las 39 comprobaciones con JavaFX 21.0.2 y JDK 21. También las pasé con JavaFX 26 y abrí el proyecto desde IntelliJ. Entre las pruebas están el alta de Laura Gómez Ruiz, las validaciones del formulario, la búsqueda, la edición y las confirmaciones. También comprobé que con **Deshacer** se recuperan los datos guardados
 
-Para repetir las pruebas con datos separados de los socios de la aplicación:
+Para hacer estas comprobaciones sin tocar el archivo de socios de la aplicación, uso un `socios.xml` en una carpeta aparte
 
 ```bash
 mvn javafx:run -Djavafx.args="--verificar --data=target/comprobacion-01/socios.xml"
 ```
 
-La carpeta de prueba debe ser nueva. Si repites la comprobación, cambia `comprobacion-01` por otro nombre para empezar con los datos iniciales
+Cada vez que repito la prueba, cambio `comprobacion-01` por el nombre de una carpeta nueva. Así vuelvo a empezar con las fichas de demostración
 
-El [informe de los temas 6 y 7](docs/DI_T67_Gonzalez_Gonzalez_Marta.pdf) recoge el rediseño y un ejemplo simulado del mini test. La prueba real con dos participantes sigue pendiente
+En el [informe de los temas 6 y 7](docs/DI_T67_Gonzalez_Gonzalez_Marta.pdf) expliqué cómo cambié la interfaz y dejé un ejemplo simulado del mini test. Me queda pendiente hacer ese mini test con dos participantes
 
 ## Uso de IA
 
-Para la Tarea 11 se utilizó ChatGPT como apoyo en el empaquetado, la firma del JAR, la configuración del instalador y la revisión de la documentación. Las capturas muestran la instalación, la apertura y la desinstalación realizadas con el instalador de GymFit Manager 1.0.0 en Windows 10.
+He usado la ia para que me explique el paso a paso de lo que tengo que hacer, y resolver dudas conceptuales
